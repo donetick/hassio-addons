@@ -2,6 +2,20 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.90-beta.1:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* e0d3d8a51228c94eb0236ae6745f9cbaaf6aaa29: Implement API token scopes and enhance token management features (@meauxt)
+* f57a4bf4b1074948dbb94c0a34762f229bb3e083: Enhance API token management by adding new scopes and refining token validation logic (@meauxt)
+* c23f505b2d82b6c1eaf7d6d34bb77c2785334d79: Add support for custom rotation (@meauxt)
+* cc3bf9484a7124509a53aa5200c801f8aa5a178f: Implemented custom assignment rotation backend support. (@meauxt)
+* 28304c0c1f621207968158e71a7e2f009fdf56f6: Fix https://github.com/donetick/donetick/issues/703 (@meauxt)
+* ba4cf8e987d925638ac66230910fad578f36c72c: Merge pull request #1022 from donetick/meauxt/clicking-undo-on-a-completed-task-fails (@meauxt)
+* d0be1277d2b365c004ebd95c018ed9f0191b38be: Merge pull request #1014 from donetick/api-token-scope (@meauxt)
+* 3407b0fd47cb3c704131fbf760b1a57fac30c71b: Merge pull request #1021 from donetick/meauxt/custom-rotation (@meauxt)
+
 ## 0.1.87-beta.6:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
