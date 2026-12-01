@@ -2,6 +2,14 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.90-beta.2:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 303a97d67c3d9760bcfed5dae780170d4fc25804: Rework swagger gen documentation to include /api routing (@hoborm)
+* e10572b12098abbbce0f0cb7662d1ec9b71bb938: Merge pull request #1025 from hoborm/bugfix/swaggergen-path-fix (@meauxt)
+
 ## 0.1.90-beta.1:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
