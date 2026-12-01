@@ -1,5 +1,13 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 0.1.90:
+## Changelog
+* 095d434c484af09817f79510bf551b334d0382a9: refactor(chore): resolve the weekday start timezone with choreLocation (@theluckystrike)
+* 72175629dea43d71d9bdfe574fcf2869dd28ade6: Update GetChores call to enable fetching additional changes (@meauxt)
+* 4f987da81752e08bcf4056fbb89c8b7d1bc0914c: Allow setting reminders in MCP create_chore and update_chore (@meauxt)
+* 96138eddfc723c699f28ad7c86b940745a0faf5d: Merge pull request #1030 from donetick/meauxt/mcp-allow-setting-notifications-in-create_chore (@meauxt)
+* bb398ca26c02d5de423d76dd2ddb57a682195fa3: Merge pull request #955 from theluckystrike/fix/weekday-start-chore-location (@meauxt)
+
 ## 0.1.89:
 # Donetick v0.1.89 
 
