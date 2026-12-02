@@ -1,5 +1,10 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 0.1.91:
+## Changelog
+* 1964aa7374dfc3fb1a0de328e6d2707fd2328d15: Add migration to backfill API token scopes for pre-existing tokens (@meauxt)
+* d899231e2100030183e5ac2ffa60fd6fab5a36f6: Merge pull request #1038 from donetick/fix-token-scope (@meauxt)
+
 ## 0.1.90:
 ## Changelog
 * 095d434c484af09817f79510bf551b334d0382a9: refactor(chore): resolve the weekday start timezone with choreLocation (@theluckystrike)
