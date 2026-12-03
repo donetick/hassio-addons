@@ -2,6 +2,14 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.1:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 1964aa7374dfc3fb1a0de328e6d2707fd2328d15: Add migration to backfill API token scopes for pre-existing tokens (@meauxt)
+* d899231e2100030183e5ac2ffa60fd6fab5a36f6: Merge pull request #1038 from donetick/fix-token-scope (@meauxt)
+
 ## 0.1.91-beta.1:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
