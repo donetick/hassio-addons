@@ -2,6 +2,16 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.3:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 3bd15fe1c0fa6d0dfa3c583f6be52f59b903b7f9: Fix notification when user is Plus (@meauxt)
+* 06745adc9c1b18bd03bdf0eab76234c5ddb3d5bd: Merge pull request #1077 from donetick/notification-for-plus-fix (@meauxt)
+* 95f78cea47b9ebe0844d3450f2c26080e6b10eb1: Fix rolling day-of-month chores repeating missed dates (@meauxt)
+* e46645960b2c704457eefa0a89a71055e35dcddd: Merge pull request #1078 from donetick/meauxt/fix-skip-missed-monthly (@meauxt)
+
 ## 0.1.92-beta.2:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
