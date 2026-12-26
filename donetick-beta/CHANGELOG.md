@@ -2,6 +2,14 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.5:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 5c0425c3fc4c41ac14ecb3ab1b6a3135a19a2145: Allow API tokens to manage away periods (@torbenvanassche)
+* 4ae4d4e1fd2b4ce4dac3d4035e595b0d1e9334b8: Merge pull request #1084 from torbenvanassche/away-api-token-scopes (@meauxt)
+
 ## 0.1.92-beta.3:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
