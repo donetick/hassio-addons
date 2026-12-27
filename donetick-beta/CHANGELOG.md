@@ -2,6 +2,15 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.6:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* f59ebb77163a46d10af90897dadcc6da133c0c26: Count profile photos in circle storage usage (@torbenvanassche)
+* 53de46791a79141c0f53bba6b81f604d4d08e86f: Treat an unset circle storage quota as unlimited (@torbenvanassche)
+* c80fda509ca8796fa05d8f64bbdbb43350261637: Merge pull request #1060 from torbenvanassche/profile-photo-storage-usage (@meauxt)
+
 ## 0.1.92-beta.5:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
