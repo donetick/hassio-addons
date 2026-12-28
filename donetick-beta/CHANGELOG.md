@@ -2,6 +2,14 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.7:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 23c7d86eaace4b7159ea83dbc102978edd06215d: feat: Serve the frontend under a path prefix (@pboushy)
+* a0284f573aabb1cd5c3b7dc259c5fe9908fe3980: Merge pull request #987 from pboushy/feat/ha-ingress (@meauxt)
+
 ## 0.1.92-beta.6:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
