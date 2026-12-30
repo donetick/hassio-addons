@@ -2,6 +2,14 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.9:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 275f2dc75f13025708fc7c7f42d888d79a53f0ac: test(sync): create the sub_tasks table in the handler fixture (@claude)
+* c4f2e5fcb46d1083cfcdede265b3766e1a415a63: Merge pull request #1095 from DelayLama/fix/sync-test-subtasks-migration (@meauxt)
+
 ## 0.1.92-beta.7:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
