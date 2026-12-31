@@ -2,6 +2,20 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.10:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 3cbf0ae6d212bcf31eb72b8ff7a4eb22641832cd: Add per-occurrence planned reminder time for chores (@meauxt)
+* 3ed17c321b8f3a748bc08ad8ce3412096f41e473: Queue concurrent SQLite writers instead of failing them (@meauxt)
+* cc772cd5c6d8318ea347e50bcafe74c6b807296f: Merge pull request #1097 from donetick/meauxt/sqlite-immediate-transactions (@meauxt)
+* 15a5a495cd2252604169dcf42fb06d255ec5d4ee: Merge remote-tracking branch 'origin/develop' into meauxt/rescheduling-planner (@meauxt)
+* bce2afc87fdcd42c23c0ed78b6dad21156180876: Add test for concurrent planned_for updates (@meauxt)
+* 756d42ad85d424e7b450c2d935c1bcb7b406e343: Keep plans and reminders consistent when schedules change (@meauxt)
+* 81a750c36d385ca6b623c00d6d55ea0470ae925b: Lock the chore before the sync cursor in Thing triggers (@meauxt)
+* a95b9942efe85cd9b4a787ae3de92b9c089b64f6: Merge pull request #1098 from donetick/meauxt/rescheduling-planner (@meauxt)
+
 ## 0.1.92-beta.9:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
