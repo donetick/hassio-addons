@@ -2,6 +2,15 @@
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
 
+## 0.1.92-beta.11:
+> [!WARNING]
+> This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
+
+## Changelog
+* 9e1231ff9bff3b27a3d423f16c7dc59a77a0c26f: Improve self-hosting setup, config loading, and first boot (@meauxt)
+* b9294349d1cea61b7084a46bcc942617793ad4e7: Keep explicit local storage on the working directory (@meauxt)
+* f09c5198cdde1e6d92904da1f5dd8dc5cf8abe99: Merge pull request #1107 from donetick/meauxt/improve-selfhosting-getting-started (@meauxt)
+
 ## 0.1.92-beta.10:
 > [!WARNING]
 > This release is intended for testing purposes only. Please do not use it with production data, as frequent updates and architectural changes may occur between pre-release versions.
