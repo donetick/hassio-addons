@@ -1,5 +1,191 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.1.92:
+# Donetick v1.1.92
+
+Happy New Year! This is a major release that might have breaking changes. We have been beta testing it for quite some time, but there are a lot of changes, so please make sure you back up your data before proceeding.
+<p align="center">
+  <img width="220" alt="image" src="https://github.com/user-attachments/assets/7001cb48-7231-461b-a9f7-cb01acf52fbc" />
+  <img width="220" alt="image" src="https://github.com/user-attachments/assets/2cde4cc8-dd3c-4a03-a5ec-0982d620b5a7" />
+</p>
+
+
+This release adds support for a very neat feature I remember mschwerz asking about it a while ago (https://github.com/donetick/donetick/discussions/144): time away / vacation support. I feel like it took some time to nail, but hopefully it's well thought out now! We also added custom rotation, and almost every core page got UX and UI improvements. I collected a lot of feedback about pain points, with a lot of great input coming from moms who been using donetick. If you've had a hard time getting your spouse to use Donetick, this release will hopefully make them reconsider :)
+
+also schedule now supports bounds so you can have a start and end date. or number of occurrences. or have the chore only active via speciifc time on year. so if you do lawn mowing weekly for specifc months in the year that should be easy now to create in donetick
+
+We also improved global search, added a frequently requested feature a calendar view with a weekly view (we kind of had this before, but it wasn't fully baked!), and redesigned points and history. Bear with me if I missed anything; I'll keep updating this over the next few days.
+
+Big thanks to everyone who helped with testing, reporting issues, sitting down for feedback calls, and agreeing to be interviewed! Thanks as well for all the feedback we received via email and GitHub and of course, for all the contributions in code or translation!
+
+
+Below are details mainly auto-generated! but still worth reading :
+
+
+- **Time away / vacation support**: members can now say when they're away. Tasks don't switch off   they get covered by somebody who is available, or held until the person is back, with a sensible due date on return instead of a backlog. Rotating turns pass, reminders and digests go quiet for away members, and API tokens can manage away periods too (@torbenvanassche). The app got a vacation flow to match.
+
+- **Custom assignment rotation**: ordered round-robin and random-excluding-current, with rotation by completion, scheduled occurrence, weekly, or monthly. Progress is preserved through edits and membership changes, approvals and undo included.
+
+- **API token scopes**: new scopes and stricter token validation, with a migration backfilling scopes for pre-existing tokens.
+
+- **MCP reminders**: you can now set reminders in MCP `create_chore` and `update_chore`.
+
+- **Sync + realtime hardening**: stale chore actions are rejected (the loser gets a 409 instead of double points/history), concurrent undos can't refund points twice, sync versions are atomic with subtask and history removals included in deltas, compact `sync.required` signals go to opted-in SSE clients, lock ordering for labels/projects/chores is consistent, and concurrent SQLite writers queue instead of failing.
+
+- **Rescheduling planner**: per-occurrence planned reminder times, and plans and reminders stay consistent when schedules change. The app got a rescheduling planner UI too.
+
+- **Self-hosting getting started**: a minimal Compose file with an optional `.env`, and a rewritten README/env example so SQLite and local uploads work without manual configuration. Uploads default to disk beside the database, and first-boot errors are fixed.
+
+- **Home Assistant ingress**: initial frontend support for  served donetick under a path prefix, with matching subpath/ingress support in the app. (@pboushy)
+
+- **Profile photos in storage usage**: profile photos count toward circle storage usage, and an unset quota is treated as unlimited. (@torbenvanassche)
+
+- **Account deletion**: an emailed deletion link for passwordless accounts (Google, Apple, SSO), plus password reset fixes for email case differences and token expiry.
+
+- **Circle + invites**: active circle membership is required for task assignment and rotation, invitees can check the circle name before requesting access, and circle capacity is reported to invitation screens.
+
+- **Schedule bounds follow-up**: fixes on edit, unarchive, and MCP updates, rolling day-of-month chores no longer repeat missed dates, and a Plus notification fix.
+
+- **Small fixes**: undo on a completed task works again (#703), weekday-start timezone resolved with the chore location (@theluckystrike), and the swagger docs now include the `/api` routing (@hoborm).
+
+- **Under the hood**: Go 1.27.5, golangci-lint v2, latest Alpine, and tests running against PostgreSQL in CI.
+
+- **App side (frontend v1.2.76 → v1.2.91)**: global search overhaul with ranking and scoped recents, a calendar view, points and history redesigned around a shared activity list, richer task templates (seasons, rotation, scheduling) plus routine setup from template deep links, a new onboarding flow, NLP improvements, repeat limits read from typed and spoken tasks, notification summaries with delivery time and timezone, quick-add as the single add button with inline descriptions, customizable sidepanel and home, pull-to-refresh sync, keyboard shortcuts, a Donetick Bridge intro, translations (Russian, Hebrew, French, and Spanish completed/refreshed; German informal address and missing texts), and fixes for reminders firing in Doze, widget opacity, and home overdue links.
+
+- **Home Assistant integration**: reward redemption picker fixes, label exclusion filters on the task card, Donetick profile photos shown in Home Assistant, completion credit and Anyone filter options, and a priority sort order fix (@btrbrt).
+
+## Special thanks:
+
+- @torbenvanassche for the away scopes, storage usage, and HA work
+- @pboushy for the Home Assistant ingress support
+- @theluckystrike for the weekday-start timezone fix
+- @hoborm for the swagger docs fix
+- @btrbrt for the HA priority sort fix
+- @sephrat and @deliseev for the French and Russian translations
+- @Clemens Siebenhaar and @hoge6b01 for the German translations
+- @Wadim for the Doze reminder fix
+- @henfri for the widget opacity fix
+- @DelayLama for the sync test fix
+- everyone who filed issues, tested betas, and helped shape this release. Thank you!
+
+## What's Changed
+
+Backend (`donetick/donetick`, v0.1.89 → v0.1.92):
+
+- Weekday start timezone via choreLocation by @theluckystrike in https://github.com/donetick/donetick/pull/955
+- Home Assistant ingress: serve the frontend under a path prefix by @pboushy in https://github.com/donetick/donetick/pull/987
+- API token scopes in https://github.com/donetick/donetick/pull/1014
+- Custom assignment rotation in https://github.com/donetick/donetick/pull/1021
+- Fix undo on a completed task (#703) in https://github.com/donetick/donetick/pull/1022
+- Swagger gen path fix by @hoborm in https://github.com/donetick/donetick/pull/1025
+- MCP reminders in create_chore / update_chore in https://github.com/donetick/donetick/pull/1030
+- Backfill API token scopes for pre-existing tokens in https://github.com/donetick/donetick/pull/1038
+- Profile photos in circle storage usage by @torbenvanassche in https://github.com/donetick/donetick/pull/1060
+- Notification for Plus fix in https://github.com/donetick/donetick/pull/1077
+- Fix rolling day-of-month repeating missed dates in https://github.com/donetick/donetick/pull/1078
+- Schedule bounds follow-up in https://github.com/donetick/donetick/pull/1079
+- Time away / vacation support in https://github.com/donetick/donetick/pull/1080
+- Account deletion link + password reset fixes in https://github.com/donetick/donetick/pull/1083
+- Away API token scopes by @torbenvanassche in https://github.com/donetick/donetick/pull/1084
+- Active membership for assignment and rotation in https://github.com/donetick/donetick/pull/1093
+- Sync test subtasks migration by @DelayLama in https://github.com/donetick/donetick/pull/1095
+- SQLite immediate transactions in https://github.com/donetick/donetick/pull/1097
+- Rescheduling planner in https://github.com/donetick/donetick/pull/1098
+- Self-hosting getting started in https://github.com/donetick/donetick/pull/1107
+- SSE and sync in https://github.com/donetick/donetick/pull/1111 and https://github.com/donetick/donetick/pull/1116
+- PostgreSQL tests in CI in https://github.com/donetick/donetick/pull/1112
+- Locking protection in https://github.com/donetick/donetick/pull/1114
+- Dependency updates in https://github.com/donetick/donetick/pull/1115
+
+App (`donetick/frontend`, v1.2.76 → v1.2.91):
+
+- Localize due-date and repeat chips by @hoge6b01 in https://github.com/donetick/frontend/pull/386
+- Subpath/ingress support by @Phillip Boushy in https://github.com/donetick/frontend/pull/403
+- Complete the Russian translations by @deliseev in https://github.com/donetick/frontend/pull/434
+- Reminders fire in Doze by @Wadim in https://github.com/donetick/frontend/pull/436
+- Storage usage for self-hosted accounts by @torbenvanassche in https://github.com/donetick/frontend/pull/438
+- Widget default opacity fix by @henfri in https://github.com/donetick/frontend/pull/441
+- Home overdue links match the count in https://github.com/donetick/frontend/pull/442
+- Missing German translations by @Clemens Siebenhaar in https://github.com/donetick/frontend/pull/443
+- Search non-archived in https://github.com/donetick/frontend/pull/444
+- German informal address and consistent terms by @Clemens Siebenhaar in https://github.com/donetick/frontend/pull/445
+- Edit chore improvements in https://github.com/donetick/frontend/pull/446
+- Customize sidepanel and home in https://github.com/donetick/frontend/pull/448
+- Pull-to-refresh sync in https://github.com/donetick/frontend/pull/449
+- Template library redesign in https://github.com/donetick/frontend/pull/451
+- Chore view in https://github.com/donetick/frontend/pull/452
+- Settings simplified in https://github.com/donetick/frontend/pull/453
+- Templates: reduce text in https://github.com/donetick/frontend/pull/454
+- Calendar view in https://github.com/donetick/frontend/pull/459
+- Quick-add as the single add button, inline descriptions in https://github.com/donetick/frontend/pull/460
+- Simplify actions and clicks in https://github.com/donetick/frontend/pull/461
+- Onboarding improvement in https://github.com/donetick/frontend/pull/462
+- Donetick Bridge intro in https://github.com/donetick/frontend/pull/463
+- Keyboard shortcut in https://github.com/donetick/frontend/pull/465
+- Keep accidental text selection off app controls in https://github.com/donetick/frontend/pull/466
+- 1221 fixes in https://github.com/donetick/frontend/pull/467
+- Photo form usable while reading in https://github.com/donetick/frontend/pull/469
+- Repeating tasks start and end in https://github.com/donetick/frontend/pull/470
+- Support vacation in https://github.com/donetick/frontend/pull/471
+- Emailed-link account deletion in https://github.com/donetick/frontend/pull/472
+- NLP improvement in https://github.com/donetick/frontend/pull/473
+- Onboarding flow in https://github.com/donetick/frontend/pull/474
+- Localization improvement in https://github.com/donetick/frontend/pull/475
+- Complete and refresh French translations by @sephrat in https://github.com/donetick/frontend/pull/477
+- Richer task templates: seasons, rotation, scheduling in https://github.com/donetick/frontend/pull/479
+- Modal in https://github.com/donetick/frontend/pull/481
+- Global search overhaul in https://github.com/donetick/frontend/pull/482
+- Adding member optimization in https://github.com/donetick/frontend/pull/483
+- Notification summaries with delivery time and timezone in https://github.com/donetick/frontend/pull/484
+- Flow fixes in https://github.com/donetick/frontend/pull/485
+- Points and history redesign in https://github.com/donetick/frontend/pull/486 and https://github.com/donetick/frontend/pull/487
+- Rescheduling planner in https://github.com/donetick/frontend/pull/488
+- Dismiss quick add match in https://github.com/donetick/frontend/pull/489
+- Repeat limits from typed and spoken tasks in https://github.com/donetick/frontend/pull/490
+- Translations in https://github.com/donetick/frontend/pull/492, https://github.com/donetick/frontend/pull/493, and https://github.com/donetick/frontend/pull/494
+- Toasts above bottom navigation in https://github.com/donetick/frontend/pull/499
+- Overdue link and Catch up on Today in https://github.com/donetick/frontend/pull/500
+- Consistent in-app Back, especially in the PWA, in https://github.com/donetick/frontend/pull/501
+- Routine setup from template deep links in https://github.com/donetick/frontend/pull/502
+- SSE and sync in https://github.com/donetick/frontend/pull/503
+
+Home Assistant (`donetick/donetick-hass-integration`, main since v0.1.89):
+
+- Fix priority sort order by @btrbrt in https://github.com/donetick/donetick-hass-integration/pull/111
+- Reward catalog follow-ups in https://github.com/donetick/donetick-hass-integration/pull/115
+- Review-feedback cleanup in https://github.com/donetick/donetick-hass-integration/pull/116
+- Donetick profile photos in Home Assistant in https://github.com/donetick/donetick-hass-integration/pull/118
+- Label exclusion filters on the task card in https://github.com/donetick/donetick-hass-integration/pull/119
+- Reward redemption picker fixes in https://github.com/donetick/donetick-hass-integration/pull/122
+
+
+
+
+
+## Changelog
+* 613337cba5c79623b64ebd3907614fd2968e3731: Keep sync versions atomic and include subtask and history removals in deltas (@meauxt)
+* 0a1b4a265b4e1cdc70801dd16393a71fddd5a7c7: Send compact sync.required signals to opted-in SSE clients (@meauxt)
+* c5637fb9921c6da11c2eb943146f3e7842cdc711: Run tests against PostgreSQL in CI and cover stacked pull requests (@meauxt)
+* 1911c9dcab24c7c8485c848bca4833c0fd98920a: Merge pull request #1112 from donetick/meauxt/pr-test-ci (@meauxt)
+* 84f0988000a4bd823f78a653c0f7da1a217deaf6: Group imports and use a switch to fix lint errors (@meauxt)
+* d99b300dc2cf5dfe93bcdda759e1f97d5430b537: Merge pull request #1113 from donetick/meauxt/fix-lint-errors (@meauxt)
+* 00ebec2aea8f6e03f8bede4d314638258b996ad0: Lock projects, sync cursor and chores in one order (@meauxt)
+* 36a65055e02c91d3cdfd6bed89207816fb3e7478: Merge remote-tracking branch 'origin/develop' into meauxt/SSE-and-sync (@meauxt)
+* 5a96456af302d3538b7f55c05c618452aabb6b76: Clear the author of unticked subtasks when a chore resets (@meauxt)
+* f629829a1c5f2fdadd0ebd9d1f936beb96cd2b94: Lock labels before the sync cursor when deleting them (@meauxt)
+* c025d002049caab535e4f546f3c9fc29d9ba276b: Reset subtasks and delete timers inside one transaction (@meauxt)
+* e13af108b332abae281ac173d51bcaec7bd7b361: Merge pull request #1111 from donetick/meauxt/SSE-and-sync (@meauxt)
+* bdf8f4b92619142f8cb6bf3e56482f58c5918715: Reject stale chore actions and fix realtime connection races (@meauxt)
+* ebb640d5972d70212e2996c119ddd6060cf4081c: Upgrade Go to 1.27.5, golangci-lint to v2 and dependencies (@meauxt)
+* 628a4e99566bec35c7c1991e10456d0b89646b6f: keep latest alpine (@meauxt)
+* 4973ab89e8aa7ed93bdc19307f1ea45ee7b43606: remove upgrade (@meauxt)
+* 28c2e739df57d683f3304d35e54d0c8c3a0f7fa2: Keep the chore status when deleting one of several active timers (@meauxt)
+* 7e14d5fa70db03fe2795377296da47a57936a070: Match the chore status to the remaining timer after a delete (@meauxt)
+* fa73a1df386a3f7d33e8c3d1e92f5add6811323a: Merge pull request #1116 from donetick/meauxt/SSE-and-sync (@meauxt)
+* 5b82eb460c7583f4f8063896f9a15604f44661f5: Merge remote-tracking branch 'origin/develop' into meauxt/locking-protection (@meauxt)
+* 97f4e3d4c43ccde847f48a1da5e7b2f25d14843e: Merge pull request #1115 from donetick/meauxt/dependency-updates (@meauxt)
+* 65cd81b0bc48de7ed3c8330278454d48b93796f5: Merge pull request #1114 from donetick/meauxt/locking-protection (@meauxt)
+
 ## 0.1.91:
 ## Changelog
 * 1964aa7374dfc3fb1a0de328e6d2707fd2328d15: Add migration to backfill API token scopes for pre-existing tokens (@meauxt)
